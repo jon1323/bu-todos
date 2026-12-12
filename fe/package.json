@@ -5,11 +5,14 @@
   "scripts": {
     "start": "npx http-server . -p 3001 -o"
   },
-  "keywords": ["todo", "bootstrap", "frontend"],
+  "keywords": [
+    "todo",
+    "bootstrap",
+    "frontend"
+  ],
   "author": "",
   "license": "ISC",
   "devDependencies": {
     "http-server": "^14.1.1"
   }
 }
-

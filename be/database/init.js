@@ -8,6 +8,8 @@ const dbConfigWithoutDatabase = {
   port: parseInt(process.env.DB_PORT),
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
+  ssl: false,
+  allowPublicKeyRetrieval: true,
 };
 
 async function databaseExists(connection) {

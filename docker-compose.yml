@@ -6,12 +6,12 @@ services:
    container_name: todo-mysql
    restart: unless-stopped
    environment:
-     MYSQL_ROOT_PASSWORD: admin
+     MYSQL_ROOT_PASSWORD: 1234
      MYSQL_DATABASE: todo_db
      MYSQL_USER: admin
-     MYSQL_PASSWORD: admin
+     MYSQL_PASSWORD: 1234
    ports:
-     - "3306:3306"
+     - "13306:3306"
    volumes:
      - mysql_data:/var/lib/mysql
    healthcheck:
@@ -20,7 +20,7 @@ services:
      timeout: 5s
      retries: 5
    networks:
-     - todo-network
+     - mynet
  phpmyadmin:
    image: phpmyadmin:latest
    container_name: todo-phpmyadmin
@@ -36,12 +36,12 @@ services:
      mysql:
        condition: service_healthy
    networks:
-     - todo-network
+     - mynet
 
 volumes:
  mysql_data:
 
 networks:
- todo-network:
-   name: todo-network
+ mynet:
+   name: mynet
    driver: bridge

@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
  backend:
-   image: bu-todos-be:latest
+   image: bu-todos-be:v0.0.1
    container_name: todo-backend
    restart: unless-stopped
    ports:
@@ -12,12 +12,12 @@ services:
      DB_HOST: mysql
      DB_PORT: 3306
      DB_USER: admin
-     DB_PASSWORD: admin
+     DB_PASSWORD: 1234
      DB_NAME: todo_db
    networks:
-     - todo-network
+     - mynet
  frontend:
-   image: bu-todos-fe:latest
+   image: bu-todos-fe:v0.0.1
    container_name: todo-frontend
    restart: unless-stopped
    ports:
@@ -25,8 +25,8 @@ services:
    depends_on:
      - backend
    networks:
-     - todo-network
+     - mynet
 
 networks:
- todo-network:
+ mynet:
    external: true
